@@ -87,6 +87,11 @@ public class MailService extends InterfaceBWebsideController {
     // decomposition when this service is selected from the list
     public YParameter[] describeRequiredParams() {
         YParameter[] params = new YParameter[14];
+
+        YParameter contentParam = createParameter(YParameter._INPUT_PARAM_TYPE, "string",
+                "content", "The content of the email", false);
+        contentParam.addAttribute("isCDATA", "true");
+
         params[0] = createParameter(YParameter._INPUT_PARAM_TYPE, "string",
                 "senderName", "The name of the person or system who is sending the email", false);
         params[1] = createParameter(YParameter._INPUT_PARAM_TYPE, "string",
@@ -101,8 +106,7 @@ public class MailService extends InterfaceBWebsideController {
                 "BCC", "The email address to BCC the email to", true);
         params[6] = createParameter(YParameter._INPUT_PARAM_TYPE, "string", "subject",
                 "The subject of the email", false);
-        params[7] = createParameter(YParameter._INPUT_PARAM_TYPE, "string", "content",
-                "The content of the email", false);
+        params[7] = contentParam;
         params[8] = createParameter(YParameter._INPUT_PARAM_TYPE, "string", "host",
                 "The host mail server url (e.g. smtp.example.com)", true);
         params[9] = createParameter(YParameter._INPUT_PARAM_TYPE, "int", "port",
